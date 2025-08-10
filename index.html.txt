@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Alerta de Pedido Novo</title>
+</head>
+<body style="font-family: Arial; text-align: center; padding-top: 50px;">
+  <h1>📢 Alerta de Pedidos</h1>
+  <p>Esta página toca som quando há novos pedidos.</p>
+
+  <audio id="alertSound" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" preload="auto"></audio>
+
+  <script>
+    // Conexão com servidor de notificações (Make)
+    const eventSource = new EventSource("<<COLOCA AQUI O LINK DE STREAM>>");
+
+    eventSource.onmessage = function(event) {
+      console.log("Novo pedido recebido:", event.data);
+      var sound = document.getElementById('alertSound');
+      sound.volume = 1.0;
+      sound.play().catch(err => console.log("Som bloqueado até interação"));
+    };
+  </script>
+</body>
+</html>
